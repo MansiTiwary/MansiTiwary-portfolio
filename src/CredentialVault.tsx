@@ -1,3 +1,4 @@
+import { publicAsset } from './publicAsset';
 import { useEffect, useRef, useState, type CSSProperties, type PointerEvent } from 'react';
 import data from './reference-portfolio.json';
 import './credential-vault.css';
@@ -40,7 +41,7 @@ function Details({record:r,expanded=false}:{record:RecordItem;expanded?:boolean}
   const url=r.verify_url ?? ('certificate_url' in r ? String(r.certificate_url || '') : '');
   const Heading=expanded?'h3':'h4';
   return <>
-    <div className="cv-art" aria-hidden="true"><span>{logo?<img alt="" src={'/skill-icons/'+logo+'.svg'}/>:r.organization.split(/\s+/).map(w=>w[0]).join('').slice(0,3)}</span>
+    <div className="cv-art" aria-hidden="true"><span>{logo?<img alt="" src={publicAsset('/skill-icons/'+logo+'.svg')}/>:r.organization.split(/\s+/).map(w=>w[0]).join('').slice(0,3)}</span>
       {expanded && <svg viewBox="0 0 80 60"><path d={engraving[art]}/></svg>}</div>
     <div className="cv-meta"><span>{r.organization}</span><time>{r.date_label}</time></div>
     <Heading id={expanded?'cv-inspected':undefined}>{r.title}</Heading>

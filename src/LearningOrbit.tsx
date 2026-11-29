@@ -1,3 +1,4 @@
+import { publicAsset } from './publicAsset';
 import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import tracks from './learning-tracks.json';
 import './learning-orbit.css';
@@ -13,7 +14,7 @@ function Emblem({ index }: { index: number }) {
       </g>)}
       {index === 2 && [18,32,48,65].map((h,i)=><rect key={h} x={26+i*15} y={80-h} width="9" height={h} rx="2"/>)}
     </svg>
-    {index < 2 ? <img alt="" src={'/skill-icons/'+['python','sap'][index]+'.svg'}/> : index === 3 && <span>Σ · σ</span>}
+    {index < 2 ? <img alt="" src={publicAsset('/skill-icons/'+['python','sap'][index]+'.svg')}/> : index === 3 && <span>Σ · σ</span>}
     {index === 0 && <small>{'{ }　λ　::'}</small>}
   </div>;
 }
@@ -64,3 +65,4 @@ export function LearningOrbit() {
     {!reduced && <button onClick={()=>setPaused(!paused)} aria-label={paused?'Resume learning orbit':'Pause learning orbit'}>{paused?'▶':'Ⅱ'}</button>}</nav>
   </section>
 }
+

@@ -402,7 +402,7 @@ git clone https://github.com/MansiTiwary/mansitiwary-portfolio.git
 
 ## Contact form deployment
 
-In Vercel, open the project settings and add these public build variables under **Environment Variables** for Production and each Preview environment that needs email delivery.
+In GitHub Settings → Pages, choose **GitHub Actions**. In Settings → Secrets and variables → Actions, add the three EmailJS values as repository secrets. If CAPTCHA is enabled, add its public site key as a repository variable.
 
 | Variable | Value |
 | --- | --- |
@@ -411,7 +411,8 @@ In Vercel, open the project settings and add these public build variables under 
 | VITE_EMAILJS_PUBLIC_KEY | Your EmailJS browser public key |
 | VITE_RECAPTCHA_SITE_KEY | Optional public reCAPTCHA v2 checkbox site key |
 
-Redeploy after saving the variables. Vite reads them at build time. For local development, use the same variables in `.env.local` and restart the development server. Run `pnpm build` for the production bundle.
+Push to main or manually run **Deploy portfolio to GitHub Pages** after changing these values. The workflow publishes dist at https://mansitiwary.github.io/MansiTiwary-portfolio/. Allow https://mansitiwary.github.io in EmailJS origin settings. Vite reads them at build time. For local development, use the same variables in `.env.local` and restart the development server. Run `pnpm build` for the production bundle.
 
 See [contact delivery setup](CONTACT-SETUP.md) for recipient routing, the linked acknowledgment template, allowed origins and the manual inbox test.
+
 

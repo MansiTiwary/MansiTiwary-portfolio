@@ -1,3 +1,4 @@
+import { publicAsset } from './publicAsset';
 import {useEffect,useRef,useState,type TouchEvent,type KeyboardEvent} from 'react';
 import {linkedinProfile} from './PortfolioDetails';
 import './memories.css';
@@ -12,7 +13,7 @@ export function MemoryGallery(){
   const count=list.length,photo=list[index];
   useEffect(()=>{
     const controller=new AbortController();
-    fetch('/assets/memories/photos.json',{signal:controller.signal}).then(async r=>{if(!r.ok)throw Error();const entries:Photo[]=await r.json();setPhotos(entries.filter(p=>p?.src&&p.alt&&categories.includes(p.category)));setStatus('Event photographs have yet to be added.')}).catch(()=>{if(!controller.signal.aborted)setStatus('The photographs could not be loaded.')});
+    fetch(publicAsset('/assets/memories/photos.json'),{signal:controller.signal}).then(async r=>{if(!r.ok)throw Error();const entries:Photo[]=await r.json();setPhotos(entries.filter(p=>p?.src&&p.alt&&categories.includes(p.category)));setStatus('Event photographs have yet to be added.')}).catch(()=>{if(!controller.signal.aborted)setStatus('The photographs could not be loaded.')});
     const media=matchMedia('(prefers-reduced-motion: reduce)'),sync=()=>setReduced(media.matches);sync();media.addEventListener('change',sync);
     const observer=new IntersectionObserver(([e])=>setVisible(e.isIntersecting));observer.observe(root.current!);
     return ()=>{controller.abort();observer.disconnect();media.removeEventListener('change',sync)};
@@ -29,7 +30,7 @@ export function MemoryGallery(){
     <header><h2 id="memories-title">BEYOND THE CODE</h2><p>A collection of moments that shaped my leadership, strengthened my confidence, and defined my journey beyond academics.</p></header>
     {photos.length>0?<><div className="mem-filters" role="group" aria-label="Photograph categories">{['All',...categories].map(c=><button key={c} aria-pressed={c===category} disabled={c!=='All'&&!photos.some(p=>p.category===c)} onClick={()=>{filter(c);select(0);pause(true)}}>{c}</button>)}</div>
     {photo&&<><figure><div className="mem-stage" {...gestures} onPointerMove={e=>{if(!reduced&&e.pointerType==='mouse'){const b=e.currentTarget.getBoundingClientRect();e.currentTarget.style.setProperty('--tilt',((e.clientX-b.left)/b.width-.5)*5+'deg')}}} onPointerLeave={e=>e.currentTarget.style.removeProperty('--tilt')}>
-    {(count>2?[-1,0,1]:count===2?[0,1]:[0]).map(offset=>{const p=list[(index+offset+count)%count];return <button className="mem-frame" key={p.src} data-side={offset} aria-label={offset?'Show '+p.alt:'Enlarge '+p.alt} onClick={()=>{if(offset)move(offset);else{pause(true);dialog.current?.showModal()}}}><img src={p.src} alt={p.alt} loading="lazy" decoding="async"/></button>})}</div>{caption()}</figure>{controls()}{count>1&&!reduced&&<button onClick={()=>pause(!paused)}>{paused?'Resume rotation':'Pause rotation'}</button>}
-    <dialog ref={dialog} className="mem-lightbox" aria-label="Enlarged photograph"><button autoFocus onClick={()=>dialog.current?.close()}>Close ×</button><figure {...gestures}><img src={photo.src} alt={photo.alt}/>{caption()}</figure>{controls()}</dialog></>}</>:<p className="mem-empty" role="status">{status} <a href={linkedinProfile+'recent-activity/all/'}>View LinkedIn activity ↗</a></p>}
+    {(count>2?[-1,0,1]:count===2?[0,1]:[0]).map(offset=>{const p=list[(index+offset+count)%count];return <button className="mem-frame" key={p.src} data-side={offset} aria-label={offset?'Show '+p.alt:'Enlarge '+p.alt} onClick={()=>{if(offset)move(offset);else{pause(true);dialog.current?.showModal()}}}><img src={publicAsset(p.src)} alt={p.alt} loading="lazy" decoding="async"/></button>})}</div>{caption()}</figure>{controls()}{count>1&&!reduced&&<button onClick={()=>pause(!paused)}>{paused?'Resume rotation':'Pause rotation'}</button>}
+    <dialog ref={dialog} className="mem-lightbox" aria-label="Enlarged photograph"><button autoFocus onClick={()=>dialog.current?.close()}>Close ×</button><figure {...gestures}><img src={publicAsset(photo.src)} alt={photo.alt}/>{caption()}</figure>{controls()}</dialog></>}</>:<p className="mem-empty" role="status">{status} <a href={linkedinProfile+'recent-activity/all/'}>View LinkedIn activity ↗</a></p>}
   </div>
 }

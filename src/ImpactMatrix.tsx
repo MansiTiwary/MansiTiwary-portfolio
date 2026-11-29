@@ -1,3 +1,4 @@
+import { publicAsset } from './publicAsset';
 import {useEffect,useRef,useState,type CSSProperties} from 'react';
 import portfolio from './reference-portfolio.json';
 import {github,linkedinProfile,profiles} from './PortfolioDetails';
@@ -43,7 +44,7 @@ export function ImpactMatrix(){
  <div className="im-core"><div className="im-rings" aria-hidden="true"><i/><i/><i/></div><b>{number(metric('total_problems'))}+</b><span>TOTAL CODING<br/>PROBLEMS SOLVED</span></div>
  <div className="im-math" aria-hidden="true">Σ <i>O(log n)</i> ∞ <i>{'{ }'}</i></div>
  {nodes.map((n,i)=><button key={n.name} className="im-node" style={{'--x':n.x+'%','--y':n.y+'%','--tint':n.color,'--order':i} as CSSProperties} onClick={()=>setSelected(i)} aria-haspopup="dialog" title={'Inspect '+n.title}>
- <span className="im-mark" aria-hidden="true">{n.name==='GitHub'||n.name==='Google Cloud Arcade'?<img src={'/skill-icons/'+(n.name==='GitHub'?'github':'googlecloud')+'.svg'} alt=""/>:n.mark}</span><span><strong>{n.name}</strong><em>{n.value?number(n.value):''}{n.unit}</em></span></button>)}
+ <span className="im-mark" aria-hidden="true">{n.name==='GitHub'||n.name==='Google Cloud Arcade'?<img src={publicAsset('/skill-icons/'+(n.name==='GitHub'?'github':'googlecloud')+'.svg')} alt=""/>:n.mark}</span><span><strong>{n.name}</strong><em>{n.value?number(n.value):''}{n.unit}</em></span></button>)}
  </div>
  <small>Coding statistics snapshot · <time dateTime="2026-09-21">21 September 2026</time></small>
  <div className="im-streak"><div><small>CONSISTENCY OVER PERFECTION</small><h3>365+ Days of Coding Discipline</h3></div><figure><div aria-hidden="true"/><figcaption>Decorative streak visualization</figcaption></figure><p>Every problem solved represents another step toward becoming a better engineer.</p></div>

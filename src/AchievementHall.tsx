@@ -1,3 +1,4 @@
+import { publicAsset } from './publicAsset';
 import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import './honours.css';
 
@@ -48,7 +49,7 @@ export function AchievementHall(){
     <div className="hall-stage" onTouchStart={e=>{pause(true);touch.current=[e.touches[0].clientX,e.touches[0].clientY]}} onTouchEnd={e=>{if(!touch.current)return;const dx=e.changedTouches[0].clientX-touch.current[0],dy=e.changedTouches[0].clientY-touch.current[1];if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy))choose(index+(dx<0?1:-1));touch.current=null}}>
       <article key={index} className="hall-award" data-index={index}>
         <div className="hall-relic" aria-hidden="true"><i>{icons[index]}</i>
-        {logos[index]?<img alt="" src={'/skill-icons/'+logos[index]+'.svg'}/>:<b>{index===3?'H':platform}</b>}
+        {logos[index]?<img alt="" src={publicAsset('/skill-icons/'+logos[index]+'.svg')}/>:<b>{index===3?'H':platform}</b>}
         {index===6 && <em>♛</em>}</div>
         <div><small>{platform}　/　{String(index+1).padStart(2,'0')} OF 07</small><h3>{name}</h3>
         <strong className="hall-highlight">{index===0||index===1?<><Counter target={index===0?2000:365} reduced={reduced}/>{index===0?'+':'+ Days'}</>:highlight}</strong>

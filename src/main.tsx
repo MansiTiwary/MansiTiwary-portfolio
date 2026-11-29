@@ -1,3 +1,4 @@
+import { publicAsset } from './publicAsset';
 import { ImpactMatrix } from './ImpactMatrix';
 import { MemoryGallery } from './MemoryGallery';
 import { ContactForm, SignalFooter } from './SignalContact';
@@ -43,7 +44,7 @@ function Education() {
             </li>
           ))}
         </ol>
-        <div className="actions"><a className="button" href="/mansi-kumari-resume.pdf">View résumé (PDF) <span>↗</span></a><a className="button" href="/mansi-kumari-resume.pdf" download>Download résumé <span aria-hidden="true">↓</span></a></div>
+        <div className="actions"><a className="button" href={publicAsset('/mansi-kumari-resume.pdf')}>View résumé (PDF) <span>↗</span></a><a className="button" href={publicAsset('/mansi-kumari-resume.pdf')} download>Download résumé <span aria-hidden="true">↓</span></a></div>
       </section>
   );
 }
@@ -59,7 +60,7 @@ function Skills() {
 
 function AboutMe() {
   return <div className="about-profile">
-    <figure className="about-portrait"><img src="/mansi-tiwary.jpeg" width="1200" height="1600" loading="lazy" alt="Mansi Tiwary on campus at Technocrats Institute of Technology" /></figure>
+    <figure className="about-portrait"><img src={publicAsset('/mansi-tiwary.jpeg')} width="1200" height="1600" loading="lazy" alt="Mansi Tiwary on campus at Technocrats Institute of Technology" /></figure>
     <div className="about-bio">
       <h2>About me</h2>
       <p>Hi, I’m <strong>Mansi Tiwary</strong>, a final-year Computer Science Engineering student specializing in Artificial Intelligence and Data Science at Technocrats Institute of Technology.</p>

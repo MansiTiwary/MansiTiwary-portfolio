@@ -3,8 +3,8 @@ import { resolve } from 'node:path';
 
 const route = '/landing-pages/vanta-rift.html';
 const canonical = new URL('./public/landing-pages/vanta-rift.html', import.meta.url);
-async function portfolioDocument(headAssets) {
-  let html = await readFile(canonical, 'utf8');
+async function portfolioDocument(headAssets, base = '/') {
+  let html = (await readFile(canonical, 'utf8')).replaceAll('/landing-pages/', base + 'landing-pages/');
   function replace(pattern, value) {
     if (html.search(pattern) < 0) throw new Error(`Vanta Rift source marker missing: ${pattern}`);
     html = html.replace(pattern, () => value);
@@ -90,7 +90,7 @@ export function vantaPortfolio() {
     configResolved(resolved) { config = resolved; },
     configureServer(server) {
       server.middlewares.use(async (req, res, next) => {
-        if (req.url?.split('?')[0] !== route) return next();
+        if (!['/', '/index.html', route].includes(req.url?.split('?')[0])) return next();
         try {
           const html = await portfolioDocument('<script type="module" src="/src/main.tsx"></script>');
           res.setHeader('Content-Type', 'text/html; charset=utf-8');
@@ -104,10 +104,13 @@ export function vantaPortfolio() {
       const entry = await readFile(resolve(out, 'index.html'), 'utf8');
       const assets = entry.match(/<script type="module"[^>]*><\/script>|<link rel="stylesheet"[^>]*>/g);
       if (!assets?.length) throw new Error('Portfolio build entry assets are missing');
-      await writeFile(resolve(out, `.${route}`), await portfolioDocument(assets.join('\n')));
+      const html = await portfolioDocument(assets.join('\n'), config.base);
+      await writeFile(resolve(out, 'index.html'), html);
+      await writeFile(resolve(out, `.${route}`), html);
     },
   };
 }
+
 
 
 

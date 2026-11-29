@@ -1,3 +1,4 @@
+import { publicAsset } from './publicAsset';
 import { useEffect, useRef, useState, type CSSProperties, type TouchEvent } from 'react';
 import data from './reference-portfolio.json';
 import './project-universe.css';
@@ -30,7 +31,7 @@ function Constellation({project}:{project:Project}){
   'Student Performance Analytical System':'M4 12l10-5 10 5v12l-10 5-10-5zM4 12l10 5 10-5m-10 5v12m12-8 15 7m0-4 10-5 10 5v12l-10 5-10-5zM41 24l10 5 10-5m-10 5v12'
  };
  return <svg className="pu-constellation" viewBox="0 0 66 56" aria-hidden="true"><path d={paths[project.title]}/><circle r="1.8"><animateMotion dur="5s" repeatCount="indefinite" path="M7 39 Q34 6 61 16 Q35 52 7 39"/></circle></svg>;
-}function Stack({project}:{project:Project}){return <ul className="pu-stack">{project.tech.map(t=><li key={t}>{icons[t]&&<img src={'/skill-icons/'+icons[t]+'.svg'} alt=""/>}{t}</li>)}</ul>}
+}function Stack({project}:{project:Project}){return <ul className="pu-stack">{project.tech.map(t=><li key={t}>{icons[t]&&<img src={publicAsset('/skill-icons/'+icons[t]+'.svg')} alt=""/>}{t}</li>)}</ul>}
 function Links({project}:{project:Project}){return <>{project.github_url&&<a href={project.github_url} target="_blank" rel="noreferrer">Source Code ↗</a>}{'demo_url' in project&&typeof project.demo_url==='string'&&<a href={project.demo_url}>Live Demo ↗</a>}</>}
 function Blueprint({project}:{project:Project}){
  const visual=exhibits[project.title], [node,setNode]=useState(visual.layers[0][0]);
@@ -41,10 +42,10 @@ function Gallery({project}:{project:Project}){
  const move=(n:number)=>setPos(i=>(i+n+shots.length)%shots.length);
  const swipe=useSwipe(move);
  const [file,caption]=shots[pos];
- function controls(){return shots.length>1&&<div className="pu-gallery-controls"><button aria-label="Previous image" onClick={()=>move(-1)}>←</button>{shots.map(([f,c],i)=><button aria-label={c} aria-pressed={pos===i} key={f} onClick={()=>setPos(i)}><img src={'/project-media/'+f} alt="" loading="lazy"/></button>)}<button aria-label="Next image" onClick={()=>move(1)}>→</button></div>}
+ function controls(){return shots.length>1&&<div className="pu-gallery-controls"><button aria-label="Previous image" onClick={()=>move(-1)}>←</button>{shots.map(([f,c],i)=><button aria-label={c} aria-pressed={pos===i} key={f} onClick={()=>setPos(i)}><img src={publicAsset('/project-media/'+f)} alt="" loading="lazy"/></button>)}<button aria-label="Next image" onClick={()=>move(1)}>→</button></div>}
  return <div className="pu-gallery" onKeyDown={e=>{if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();e.stopPropagation();move(e.key==='ArrowRight'?1:-1)}}}>
- <figure><figcaption><i aria-hidden="true">● ● ●</i>{caption}</figcaption><button {...swipe} aria-label={'Enlarge '+caption} onClick={()=>zoom.current?.showModal()}><img key={file} src={'/project-media/'+file} alt={caption} loading="lazy"/></button></figure>{controls()}
- <dialog className="pu-zoom" ref={zoom}><button className="pu-close" aria-label="Close image" onClick={()=>zoom.current?.close()}>×</button><figure {...swipe}><img src={'/project-media/'+file} alt={caption}/><figcaption>{caption}</figcaption></figure>{controls()}<a href={project.github_url}>Image source · project README ↗</a></dialog></div>
+ <figure><figcaption><i aria-hidden="true">● ● ●</i>{caption}</figcaption><button {...swipe} aria-label={'Enlarge '+caption} onClick={()=>zoom.current?.showModal()}><img key={file} src={publicAsset('/project-media/'+file)} alt={caption} loading="lazy"/></button></figure>{controls()}
+ <dialog className="pu-zoom" ref={zoom}><button className="pu-close" aria-label="Close image" onClick={()=>zoom.current?.close()}>×</button><figure {...swipe}><img src={publicAsset('/project-media/'+file)} alt={caption}/><figcaption>{caption}</figcaption></figure>{controls()}<a href={project.github_url}>Image source · project README ↗</a></dialog></div>
 }
 export function ProjectCards(){
  const [filter,setFilter]=useState('All'),[index,setIndex]=useState(0),[open,setOpen]=useState(false);
@@ -60,7 +61,7 @@ export function ProjectCards(){
  <article key={p.title} className="pu-feature" onPointerMove={e=>{if(e.pointerType!=='mouse'||matchMedia('(prefers-reduced-motion: reduce)').matches)return;const b=e.currentTarget.getBoundingClientRect();e.currentTarget.style.setProperty('--tilt',((e.clientX-b.left)/b.width-.5)*2+'deg')}} onPointerLeave={e=>e.currentTarget.style.removeProperty('--tilt')}>
  <div className="pu-visual">{v.images.length&&p.title!=='Career Bridge'?<Gallery project={p}/>:<Blueprint project={p}/>}</div>
  <div className="pu-copy" {...swipe}><Constellation project={p}/><small>{v.domain}</small><h3>{p.title}</h3><p>{v.summary}</p><Stack project={p}/><div className="pu-actions"><button onClick={()=>setOpen(true)}>View Case Study</button><Links project={p}/></div></div></article>
- <div className="pu-rail" {...swipe}>{pool.length>1&&<button aria-label="Previous project" onClick={()=>move(-1)}>←</button>}{pool.map((item,i)=><button aria-pressed={index===i} key={item.title} onClick={()=>setIndex(i)}>{exhibits[item.title].images.length?<img loading="lazy" src={'/project-media/'+exhibits[item.title].images[0][0]} alt=""/>:<i>{exhibits[item.title].symbol}</i>}{item.title}</button>)}{pool.length>1&&<button aria-label="Next project" onClick={()=>move(1)}>→</button>}</div>
+ <div className="pu-rail" {...swipe}>{pool.length>1&&<button aria-label="Previous project" onClick={()=>move(-1)}>←</button>}{pool.map((item,i)=><button aria-pressed={index===i} key={item.title} onClick={()=>setIndex(i)}>{exhibits[item.title].images.length?<img loading="lazy" src={publicAsset('/project-media/'+exhibits[item.title].images[0][0])} alt=""/>:<i>{exhibits[item.title].symbol}</i>}{item.title}</button>)}{pool.length>1&&<button aria-label="Next project" onClick={()=>move(1)}>→</button>}</div>
  <dialog className="pu-study" ref={modal} aria-labelledby="pu-study-title" onClose={e=>{if(e.target===modal.current)setOpen(false)}}>{open&&<><button autoFocus className="pu-close" aria-label="Close case study" onClick={()=>modal.current?.close()}>×</button><small>{v.domain}</small><h3 id="pu-study-title">{p.title}</h3><p>{p.solution}</p>{v.images.length>0&&<Gallery project={p}/>}<h4>Problem</h4><p>{p.problem}</p><h4>Architecture</h4><p>{p.architecture}</p><Blueprint project={p}/><h4>My contribution</h4><p>{p.contribution}</p>{[['Features',p.features],['Impact',p.impact]].map(([label,values])=><section key={String(label)}><h4>{label}</h4><ul>{(values as string[]).map(x=><li key={x}>{x}</li>)}</ul></section>)}<h4>Technology stack</h4><Stack project={p}/><div className="pu-actions"><Links project={p}/></div></>}</dialog></div>
 }
 

@@ -1,3 +1,4 @@
+import { publicAsset } from './publicAsset';
 import { LearningOrbit } from './LearningOrbit';
 import { SubjectCarousel } from './SubjectCarousel';
 import categories from './skill-pages.json';
@@ -34,7 +35,7 @@ export function AdditionalSkills() {
         <h4>{title}</h4>
         <ul className="deck-skills">
           {skills.map((skill) => <li key={skill.name} className="deck-skill">
-            <img src={`/skill-icons/${skill.icon}.svg`} width="38" height="38" alt="" />
+            <img src={publicAsset(`/skill-icons/${skill.icon}.svg`)} width="38" height="38" alt="" />
             <div><strong>{skill.name}</strong><p>{skill.description}</p>
               {skill.badges.length > 0 && <ul className="skill-badges" data-icon={skill.icon}>
                 {skill.badges.map((badge) => <li key={badge}>{badge}</li>)}

@@ -2,7 +2,9 @@ import { fileURLToPath } from 'node:url';
 import { defineConfig } from 'vite';
 import { vantaPortfolio } from './vanta-portfolio.js';
 
-export default defineConfig({
+export default defineConfig(({ command }) => ({
+  base: command === 'build' ? '/MansiTiwary-portfolio/' : '/',
+  build: { outDir: 'dist' },
   plugins: [vantaPortfolio()],
   esbuild: { jsx: 'automatic' },
   resolve: {
@@ -11,4 +13,5 @@ export default defineConfig({
       { find: /^@designcodeio\/threeui\/style\.css$/, replacement: fileURLToPath(new URL('./src/shaders/threeui.css', import.meta.url)) },
     ],
   },
-});
+}));
+

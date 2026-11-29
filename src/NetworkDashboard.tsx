@@ -1,3 +1,4 @@
+import { publicAsset } from './publicAsset';
 import { useEffect, useRef, useState } from 'react';
 import portfolio from './reference-portfolio.json';
 import { linkedInPosts } from './linkedin-posts';
@@ -23,9 +24,9 @@ function Feed(){
     {posts.length>1&&<div>{['Previous','Next'].map((label,i)=><button key={label} onClick={()=>{setManual(true);setPage((page+(i?1:-1)+posts.length)%posts.length)}}>{label}</button>)}</div>}</>:<p>My recent posts are available on <a href={linkedinProfile+'recent-activity/all/'}>LinkedIn ↗</a>.</p>}</section>;
 }
 function NetworkArt(){
-  return <div className="net-art" aria-hidden="true"><img className="net-explorer" src="/landing-pages/aura-2026-11-24/916db4b2fdb4de4190ba6e3f.webp" alt="" loading="lazy"/>
+  return <div className="net-art" aria-hidden="true"><img className="net-explorer" src={publicAsset('/landing-pages/aura-2026-11-24/916db4b2fdb4de4190ba6e3f.webp')} alt="" loading="lazy"/>
     <svg viewBox="0 0 300 240"><g fill="none" stroke="currentColor"><ellipse cx="158" cy="115" rx="122" ry="49" transform="rotate(-23 158 115)"/><path d="M30 132 57 90 117 115 195 67 247 83 278 49M117 115l36 52 75 5 33 25"/></g>{[[30,132],[57,90],[117,115],[195,67],[247,83],[153,167],[228,172]].map(([x,y])=><circle key={x} cx={x} cy={y} r="3" fill="currentColor"/>)}</svg>
-    <span className="net-node"><img src="/skill-icons/github.svg" alt=""/></span><span className="net-node net-in">in</span></div>;
+    <span className="net-node"><img src={publicAsset('/skill-icons/github.svg')} alt=""/></span><span className="net-node net-in">in</span></div>;
 }
 export function NetworkDashboard(){
   const [tab,setTab]=useState(0);const buttons=useRef<(HTMLButtonElement|null)[]>([]);const {data,busy,message,refresh}=useGithub();
@@ -45,7 +46,7 @@ export function NetworkDashboard(){
     {data.events&&data.events.length>0&&<details><summary>Recent public GitHub activity</summary><ul>{data.events.map(e=><li key={e.id}>{date(e.created_at)} · {e.type.replace(/Event$/,'')} · <a href={'https://github.com/'+e.repo.name}>{e.repo.name}</a></li>)}</ul></details>}</>}
     <aside><small>OPEN SOURCE CONTRIBUTION</small><h4>DOCERE</h4><p>Contributed to frontend development and enhanced user experience through collaborative open-source development.</p></aside>
     <details><summary>Featured projects and repository links</summary><ul>{portfolio.github.repos.map(r=><li key={r.html_url}><a href={r.html_url}>{r.name} ↗</a></li>)}</ul></details></section>
-    <section role="tabpanel" className="net-panel" id="net-panel-1" aria-labelledby="platform-1" hidden={tab!==1}><div className="net-profile"><img src="/mansi-tiwary.jpeg" alt="Mansi Tiwary"/><div><small>PROFESSIONAL PROFILE</small><h3>Mansi Tiwary</h3><p>AI &amp; Data Science student at Technocrats Institute of Technology.</p></div></div>
+    <section role="tabpanel" className="net-panel" id="net-panel-1" aria-labelledby="platform-1" hidden={tab!==1}><div className="net-profile"><img src={publicAsset('/mansi-tiwary.jpeg')} alt="Mansi Tiwary"/><div><small>PROFESSIONAL PROFILE</small><h3>Mansi Tiwary</h3><p>AI &amp; Data Science student at Technocrats Institute of Technology.</p></div></div>
     <a className="net-cta" href={linkedinProfile}>Connect With Me ↗</a><aside><h4>Career milestones</h4><p>Placement secured at KPIT as an AI/ML Engineer and at HCLTech as an SAP Consultant.</p><a href="#recognition">Explore my professional credentials ↗</a></aside>{tab===1&&<Feed/>}</section>
   </div>;
 }

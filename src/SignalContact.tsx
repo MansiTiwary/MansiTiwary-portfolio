@@ -1,3 +1,4 @@
+import { publicAsset } from './publicAsset';
 import { useEffect, useRef, useState } from 'react';
 import { github, linkedinProfile } from './PortfolioDetails';
 import './signal-contact.css';
@@ -11,7 +12,7 @@ const services=[
   {name:'Email',href:'mailto:'+email,action:'Send an Email',description:'Reach out for collaborations, professional opportunities, and technical discussions.'}
 ];
 function Logo({name}:{name:string}){
-  if(name==='GitHub')return <img alt="" src="/skill-icons/github.svg"/>;
+  if(name==='GitHub')return <img alt="" src={publicAsset('/skill-icons/github.svg')}/>;
   if(name==='LinkedIn')return <b className="sig-in" aria-hidden="true">in</b>;
   return <svg aria-hidden="true" viewBox="0 0 32 24"><path fill="#4285f4" d="M0 2h6v22H0z"/><path fill="#34a853" d="M26 2h6v22h-6z"/><path fill="#ea4335" d="M0 0h4l12 9L28 0h4v7L16 19 0 7z"/></svg>;
 }

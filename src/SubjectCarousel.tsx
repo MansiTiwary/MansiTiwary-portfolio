@@ -1,3 +1,4 @@
+import { publicAsset } from './publicAsset';
 import { useEffect, useRef, useState } from 'react';
 import './subjects.css';
 
@@ -14,10 +15,10 @@ function SubjectArt({ id }: { id: string }) {
     {id === 'oop' && <>
       <code>class Model extends Entity</code><code>model.resolve()</code>
       <div className="sub-cubes">{[0, 1, 2].map(i => <i key={i}>{[0, 1, 2, 3, 4, 5].map(face => <b key={face} />)}</i>)}</div>
-      <img src="/skill-icons/java.svg" alt="" />
+      <img src={publicAsset('/skill-icons/java.svg')} alt="" />
     </>}
     {id === 'dbms' && <div className="sub-cylinder"><i /><i /><i /></div>}
-    {id === 'sap' && <><div className="sub-chip"><img src="/skill-icons/sap.svg" alt="" /></div><div className="sub-terminals"><i /><i /><i /></div></>}
+    {id === 'sap' && <><div className="sub-chip"><img src={publicAsset('/skill-icons/sap.svg')} alt="" /></div><div className="sub-terminals"><i /><i /><i /></div></>}
   </div>;
 }
 
