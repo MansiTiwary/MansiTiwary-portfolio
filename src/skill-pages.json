@@ -1,0 +1,215 @@
+[
+  {
+    "tab": "Programming",
+    "title": "Programming Languages",
+    "skills": [
+      {
+        "icon": "java",
+        "name": "Java",
+        "description": "Object-oriented programming, DSA, and problem-solving.",
+        "badges": [
+          "Primary language",
+          "★ 4-Star on HackerRank"
+        ]
+      },
+      {
+        "icon": "python",
+        "name": "Python",
+        "description": "AI, data science, automation, and backend development.",
+        "badges": [
+          "★ 4-Star on HackerRank"
+        ]
+      },
+      {
+        "icon": "sap",
+        "name": "SAP ABAP",
+        "description": "Enterprise application and backend development.",
+        "badges": [
+          "SAP Certified"
+        ]
+      }
+    ]
+  },
+  {
+    "tab": "Databases",
+    "title": "Databases",
+    "skills": [
+      {
+        "icon": "sql",
+        "name": "SQL",
+        "description": "Database querying and data manipulation.",
+        "badges": []
+      },
+      {
+        "icon": "mysql",
+        "name": "MySQL",
+        "description": "Relational database management.",
+        "badges": []
+      },
+      {
+        "icon": "postgresql",
+        "name": "PostgreSQL",
+        "description": "Relational database development.",
+        "badges": []
+      },
+      {
+        "icon": "sqlite",
+        "name": "SQLite",
+        "description": "Lightweight application database management.",
+        "badges": []
+      }
+    ]
+  },
+  {
+    "tab": "SAP",
+    "title": "SAP Technologies",
+    "skills": [
+      {
+        "icon": "sap",
+        "name": "SAP ABAP — SAP GUI",
+        "description": "Classical ABAP development in SAP Logon using DDIC, internal tables, function modules, OOP, and ALV reports.",
+        "badges": []
+      },
+      {
+        "icon": "eclipse",
+        "name": "SAP ABAP Cloud — Eclipse ADT",
+        "description": "Cloud-ready backend development with ABAP Development Tools, CDS Views, RAP, OData services, and Clean Core concepts.",
+        "badges": [
+          "SAP Certified · Backend Developer, ABAP Cloud"
+        ]
+      }
+    ]
+  },
+  {
+    "tab": "AI & Data Science",
+    "title": "AI & Data Science",
+    "skills": [
+      {
+        "icon": "numpy",
+        "name": "Data Science",
+        "description": "Data analysis and visualization using NumPy, Pandas, and Matplotlib.",
+        "badges": []
+      },
+      {
+        "icon": "scikitlearn",
+        "name": "Machine Learning",
+        "description": "Predictive modeling with supervised and unsupervised learning.",
+        "badges": []
+      },
+      {
+        "icon": "pytorch",
+        "name": "Deep Learning & Neural Networks",
+        "description": "Neural network architectures and deep learning fundamentals.",
+        "badges": []
+      },
+      {
+        "icon": "googlegemini",
+        "name": "Generative AI",
+        "description": "Developing applications powered by large language models.",
+        "badges": []
+      },
+      {
+        "icon": "huggingface",
+        "name": "Large Language Models (LLMs)",
+        "description": "Working with Gemini and with Llama through Groq.",
+        "badges": []
+      },
+      {
+        "icon": "langchain",
+        "name": "LangChain",
+        "description": "Building LLM-powered applications and workflows.",
+        "badges": []
+      },
+      {
+        "icon": "langchain",
+        "name": "Retrieval-Augmented Generation (RAG)",
+        "description": "Building context-aware applications with external knowledge retrieval.",
+        "badges": []
+      },
+      {
+        "icon": "langgraph",
+        "name": "LangGraph",
+        "description": "Developing stateful, multi-step AI workflows.",
+        "badges": []
+      },
+      {
+        "icon": "langgraph",
+        "name": "AI Agents & Agentic AI",
+        "description": "Exploring autonomous, tool-enabled, goal-oriented AI systems.",
+        "badges": []
+      }
+    ]
+  },
+  {
+    "tab": "Tools",
+    "title": "Development & Analytics Tools",
+    "skills": [
+      {
+        "icon": "git",
+        "name": "Git",
+        "description": "Version control and source code management.",
+        "badges": []
+      },
+      {
+        "icon": "github",
+        "name": "GitHub",
+        "description": "Repository management and collaborative development.",
+        "badges": [
+          "GH-900 Certified"
+        ]
+      },
+      {
+        "icon": "vscode",
+        "name": "Visual Studio Code",
+        "description": "Code development, debugging, and project management.",
+        "badges": []
+      },
+      {
+        "icon": "eclipse",
+        "name": "Eclipse IDE",
+        "description": "SAP ABAP Cloud development using ADT.",
+        "badges": []
+      },
+      {
+        "icon": "powerbi",
+        "name": "Power BI",
+        "description": "Interactive dashboards, business intelligence, and data visualization.",
+        "badges": [
+          "IIT Madras Certified",
+          "2 Projects Completed"
+        ]
+      },
+      {
+        "icon": "servicenow",
+        "name": "ServiceNow",
+        "description": "Enterprise IT service and configuration management.",
+        "badges": [
+          "CMDB & CSDM Certified"
+        ]
+      }
+    ]
+  },
+  {
+    "tab": "Cloud",
+    "title": "Cloud Technologies",
+    "skills": [
+      {
+        "icon": "googlecloud",
+        "name": "Google Cloud Platform (GCP)",
+        "description": "Hands-on cloud learning through the Google Cloud Arcade program.",
+        "badges": [
+          "Google Cloud Arcade · Legend Tier",
+          "Highest achievement tier"
+        ]
+      },
+      {
+        "icon": "azure",
+        "name": "Microsoft Azure",
+        "description": "Cloud computing, Azure services, and cloud fundamentals.",
+        "badges": [
+          "Microsoft AZ-900 Certified"
+        ]
+      }
+    ]
+  }
+]

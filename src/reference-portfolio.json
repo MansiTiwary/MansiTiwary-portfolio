@@ -1,0 +1,912 @@
+{
+  "projects": [
+    {
+      "title": "AI Travel Booking System",
+      "category": "GenAI",
+      "problem": "Planning a trip means juggling flight, hotel and itinerary platforms — manual, slow and rarely budget-optimised.",
+      "solution": "A multi-agent system using LangGraph to orchestrate Supervisor, Flight, Hotel, Itinerary and Final agents powered by Groq-hosted LLaMA 3.3 70B, integrated with AviationStack and Tavily APIs.",
+      "architecture": "LangGraph state machine coordinates agent handoffs; PostgreSQL persists users, requests and generated plans. A service layer abstracts AviationStack, Tavily and LLM calls behind a FastAPI backend with a Streamlit frontend.",
+      "contribution": "Designed the agent graph, wrote the service layer and API integrations, modelled the database and built the frontend flow.",
+      "features": [
+        "Natural-language trip request",
+        "Budget-aware flight + hotel search",
+        "Day-by-day itinerary generation",
+        "Persisted plan history"
+      ],
+      "tech": [
+        "Python",
+        "FastAPI",
+        "LangGraph",
+        "Groq LLaMA 3.3",
+        "PostgreSQL",
+        "Tavily",
+        "AviationStack"
+      ],
+      "impact": [
+        "End-to-end travel plans generated from a single natural-language request",
+        "Agent collaboration delivers budget-aware, real-time recommendations"
+      ],
+      "github_url": "https://github.com/MansiTiwary/AI-Travel-Booking-System"
+    },
+    {
+      "title": "GenAI Campus ERP Assistant",
+      "category": "GenAI",
+      "problem": "Campus ERPs force students through dozens of dashboards for attendance, exams, assignments and placement data — slow and fragmented.",
+      "solution": "A FastAPI + MySQL ERP assistant integrated with Google Gemini, using Function Calling for real-time database querying and a LangChain + ChromaDB RAG layer for policy and handbook retrieval.",
+      "architecture": "Gemini-driven intent routing to a Function Calling layer, FastAPI REST services over MySQL, plus a ChromaDB vector store for unstructured policy documents. Streamlit conversational frontend.",
+      "contribution": "Designed the MySQL schema, built the function-calling tool layer, the RAG pipeline and the chat interface.",
+      "features": [
+        "Natural-language academic queries",
+        "Schema-aware function calling",
+        "Policy and handbook retrieval (RAG)",
+        "CGPA and attendance analysis"
+      ],
+      "tech": [
+        "Google Gemini",
+        "FastAPI",
+        "MySQL",
+        "LangChain",
+        "ChromaDB",
+        "RAG",
+        "Streamlit"
+      ],
+      "impact": [
+        "Replaced multi-screen ERP navigation with a single conversation",
+        "Accurate queries across attendance, CGPA, exams and placement eligibility"
+      ],
+      "github_url": "https://github.com/MansiTiwary/genai-campus-erp-assistant"
+    },
+    {
+      "title": "Career Bridge",
+      "category": "Full Stack",
+      "problem": "Campus recruitment ran on manual spreadsheets, causing delays, inconsistent data and poor visibility.",
+      "solution": "A full-stack placement management system with role-based authentication, job tracking dashboards and an admin panel.",
+      "architecture": "Flask + Jinja2 server-rendered architecture over SQLite, with modular route handlers, form validation and CSRF protection.",
+      "contribution": "Built the authentication and role model, the dashboards and the admin panel.",
+      "features": [
+        "Role-based access control",
+        "Job posting and tracking",
+        "Student and recruiter dashboards",
+        "Admin panel"
+      ],
+      "tech": [
+        "Flask",
+        "Jinja2",
+        "SQLite",
+        "Python",
+        "HTML/CSS"
+      ],
+      "impact": [
+        "Consolidated the whole placement pipeline into one platform",
+        "Session-managed auth for students, recruiters and admins"
+      ],
+      "github_url": "https://github.com/23f3002440/CareerBridge-Placement-Portal"
+    },
+    {
+      "title": "Civic Lens",
+      "category": "AI/ML",
+      "problem": "Municipal complaint systems lack intelligent routing, so tickets get misclassified and resolution is slow — especially for non-English speakers.",
+      "solution": "An AI-based complaint platform with NLP-driven classification, smart routing to departments, gamified citizen engagement and multilingual support.",
+      "architecture": "NLP text-classification pipeline with preprocessing, TF-IDF vectorisation and model evaluation, behind a Flask REST API with PostgreSQL storage.",
+      "contribution": "Built the classification pipeline and the routing logic.",
+      "features": [
+        "Automatic complaint categorisation",
+        "Department routing",
+        "Multilingual input",
+        "Citizen engagement scoring"
+      ],
+      "tech": [
+        "AI/ML",
+        "NLP",
+        "Flask",
+        "PostgreSQL",
+        "Python"
+      ],
+      "impact": [
+        "Reduced manual triage effort through automated categorisation",
+        "Multilingual input broadened accessibility"
+      ]
+    },
+    {
+      "title": "Mobile Sales Dashboard",
+      "category": "Data Science",
+      "problem": "Sales teams had no centralised view of mobile sales KPIs, making trends and comparisons hard to see.",
+      "solution": "An interactive Power BI dashboard with custom DAX measures, relational modelling and dynamic slicers.",
+      "architecture": "Star-schema model with fact and dimension tables; DAX measures for YoY growth, running totals and market share, optimised with query folding.",
+      "contribution": "Modelled the data, authored the DAX measures and designed the report pages.",
+      "features": [
+        "KPI tracking by product, region and period",
+        "YoY growth measures",
+        "Dynamic slicers"
+      ],
+      "tech": [
+        "Power BI",
+        "DAX",
+        "Data Modeling",
+        "Analytics"
+      ],
+      "impact": [
+        "Real-time KPI tracking across product lines, regions and periods",
+        "Report generation cut from hours to seconds"
+      ],
+      "github_url": "https://github.com/23f3002440/powerbi-mobile-sales-dashboard"
+    },
+    {
+      "title": "Student Performance Analytical System",
+      "category": "Java",
+      "problem": "Tracking student marks and performance across subjects was manual and error-prone.",
+      "solution": "A Java application structured with OOP principles to manage students, subjects, marks and performance analysis.",
+      "architecture": "Reusable class hierarchy applying encapsulation, inheritance, polymorphism and abstraction across modular packages.",
+      "contribution": "Designed the class model and the analysis logic.",
+      "features": [
+        "Student and subject management",
+        "Marks entry and validation",
+        "Performance analysis reports"
+      ],
+      "tech": [
+        "Java",
+        "OOP",
+        "Collections"
+      ],
+      "impact": [
+        "Clean, reusable class design applied to a real academic workflow"
+      ]
+    }
+  ],
+  "achievements": [
+    {
+      "title": "Microsoft Certified: Azure Fundamentals (AZ-900)",
+      "organization": "Microsoft",
+      "domain": "Cloud Computing",
+      "category": "Certification",
+      "date_label": "2025",
+      "verify_url": "https://www.credly.com/badges/01fa9333-cfa1-4f3d-a305-05cba30f7ec4",
+      "description": "Cloud fundamentals, core Azure services and governance."
+    },
+    {
+      "title": "SAP Certified — Back-End Developer, ABAP Cloud",
+      "organization": "SAP",
+      "domain": "SAP & Enterprise Technologies",
+      "category": "Certification",
+      "date_label": "2025",
+      "verify_url": "https://www.credly.com/badges/979c92f0-e435-498e-afbc-3cbe09f05f4e/public_url",
+      "description": "Enterprise back-end development on ABAP Cloud."
+    },
+    {
+      "title": "SAP Certified — SAP Generative AI Developer",
+      "organization": "SAP",
+      "domain": "AI & Generative AI",
+      "category": "Certification",
+      "date_label": "2025",
+      "verify_url": "https://www.credly.com/badges/4fd6de1f-4f0d-46d2-8dad-091b6cb30f3e/public_url",
+      "description": "Building generative AI applications in the SAP ecosystem."
+    },
+    {
+      "title": "GitHub Foundations (GH-900)",
+      "organization": "GitHub",
+      "domain": "Programming & Development",
+      "category": "Certification",
+      "date_label": "2026",
+      "verify_url": "https://learn.microsoft.com/api/credentials/share/en-us/MANSIKUMARI-6075/D48534216EF4188E?sharingId=43F6F2A8B66CB027",
+      "description": "Git, GitHub collaboration and workflow fundamentals."
+    },
+    {
+      "title": "Certified Implementation Specialist — Data Foundations (CMDB & CSDM)",
+      "organization": "ServiceNow",
+      "domain": "SAP & Enterprise Technologies",
+      "category": "Certification",
+      "date_label": "2025",
+      "description": "CMDB and CSDM data foundations."
+    },
+    {
+      "title": "Oracle Cloud Infrastructure 2025 Certified Generative AI Professional",
+      "organization": "Oracle",
+      "domain": "AI & Generative AI",
+      "category": "Certification",
+      "date_label": "2025",
+      "description": "Generative AI services and architecture on OCI."
+    },
+    {
+      "title": "Essentials of Prompt Engineering",
+      "organization": "AWS Training & Certification",
+      "domain": "AI & Generative AI",
+      "category": "Certification",
+      "date_label": "2025",
+      "description": "Prompt design patterns for large language models."
+    },
+    {
+      "title": "Programming with Generative AI",
+      "organization": "IISc Bangalore",
+      "domain": "AI & Generative AI",
+      "category": "Certification",
+      "date_label": "2025"
+    },
+    {
+      "title": "Micro-certification — Welcome to ServiceNow",
+      "organization": "ServiceNow",
+      "domain": "SAP & Enterprise Technologies",
+      "category": "Certification",
+      "date_label": "2025"
+    },
+    {
+      "title": "SQL (Basic)",
+      "organization": "HackerRank",
+      "domain": "Data Science & Analytics",
+      "category": "Certification",
+      "date_label": "2025"
+    },
+    {
+      "title": "Git & GitHub",
+      "organization": "IIT Madras",
+      "domain": "Programming & Development",
+      "category": "Certification",
+      "date_label": "2025"
+    },
+    {
+      "title": "Power BI",
+      "organization": "IIT Madras",
+      "domain": "Data Science & Analytics",
+      "category": "Certification",
+      "date_label": "2025"
+    },
+    {
+      "title": "Elite + Silver — Fundamentals of Object-Oriented Programming",
+      "organization": "NPTEL",
+      "domain": "Programming & Development",
+      "category": "Certification",
+      "date_label": "2025"
+    },
+    {
+      "title": "Elite — Python for Data Science",
+      "organization": "NPTEL",
+      "domain": "Data Science & Analytics",
+      "category": "Certification",
+      "date_label": "2025"
+    },
+    {
+      "title": "Diamond Badge — 2200+ problems solved",
+      "organization": "CodeChef",
+      "domain": "Coding Achievements",
+      "category": "Coding",
+      "date_label": "2026",
+      "verify_url": "https://www.codechef.com/users/mansi_kumari",
+      "description": "Diamond badge with a 365+ day solving streak."
+    },
+    {
+      "title": "365+ day coding streak",
+      "organization": "CodeChef",
+      "domain": "Coding Achievements",
+      "category": "Coding",
+      "date_label": "2026"
+    },
+    {
+      "title": "4★ SQL, Java and Python ratings",
+      "organization": "HackerRank",
+      "domain": "Coding Achievements",
+      "category": "Coding",
+      "date_label": "2026",
+      "description": "Includes Basic and Intermediate SQL and Java (Basic) certifications."
+    },
+    {
+      "title": "Legend status — Rank 195, Google Arcade Season 2",
+      "organization": "Google",
+      "domain": "Cloud Computing",
+      "category": "Coding",
+      "date_label": "2025"
+    },
+    {
+      "title": "Student Council President",
+      "organization": "Technocrats Institute of Technology",
+      "domain": "Leadership",
+      "category": "Leadership",
+      "date_label": "2026"
+    },
+    {
+      "title": "Literary Club Secretary — Student Council",
+      "organization": "Technocrats Institute of Technology",
+      "domain": "Leadership",
+      "category": "Leadership",
+      "date_label": "2025"
+    }
+  ],
+  "skills": [
+    {
+      "name": "Java",
+      "category": "Programming",
+      "note": "OOP-heavy application design"
+    },
+    {
+      "name": "Python",
+      "category": "Programming",
+      "note": "Primary language for AI and backend work"
+    },
+    {
+      "name": "C++",
+      "category": "Programming",
+      "note": "Competitive programming"
+    },
+    {
+      "name": "SQL",
+      "category": "Programming",
+      "note": "4★ on HackerRank"
+    },
+    {
+      "name": "Machine Learning",
+      "category": "AI & Data",
+      "note": "Classification and evaluation pipelines"
+    },
+    {
+      "name": "Deep Learning",
+      "category": "AI & Data",
+      "note": "Neural network fundamentals"
+    },
+    {
+      "name": "Generative AI",
+      "category": "AI & Data",
+      "note": "LLM-backed product features"
+    },
+    {
+      "name": "Data Science",
+      "category": "AI & Data",
+      "note": "NumPy, Pandas, Matplotlib"
+    },
+    {
+      "name": "Neural Networks",
+      "category": "AI & Data"
+    },
+    {
+      "name": "FastAPI",
+      "category": "Backend",
+      "note": "REST services for both AI projects"
+    },
+    {
+      "name": "APIs",
+      "category": "Backend",
+      "note": "Third-party API integration"
+    },
+    {
+      "name": "PostgreSQL",
+      "category": "Backend"
+    },
+    {
+      "name": "MySQL",
+      "category": "Backend",
+      "note": "ERP schema design"
+    },
+    {
+      "name": "LangChain",
+      "category": "AI Engineering",
+      "note": "RAG pipelines"
+    },
+    {
+      "name": "LangGraph",
+      "category": "AI Engineering",
+      "note": "Multi-agent orchestration"
+    },
+    {
+      "name": "RAG",
+      "category": "AI Engineering",
+      "note": "ChromaDB vector retrieval"
+    },
+    {
+      "name": "LLM Applications",
+      "category": "AI Engineering",
+      "note": "Gemini and Groq LLaMA"
+    },
+    {
+      "name": "Microsoft Azure",
+      "category": "Cloud & Enterprise",
+      "note": "AZ-900 certified"
+    },
+    {
+      "name": "SAP ABAP",
+      "category": "Cloud & Enterprise",
+      "note": "SAP certified"
+    },
+    {
+      "name": "ABAP Cloud",
+      "category": "Cloud & Enterprise",
+      "note": "SAP certified"
+    },
+    {
+      "name": "Git",
+      "category": "Tools"
+    },
+    {
+      "name": "GitHub",
+      "category": "Tools",
+      "note": "GH-900 certified"
+    },
+    {
+      "name": "Power BI",
+      "category": "Tools",
+      "note": "DAX and data modelling"
+    },
+    {
+      "name": "ServiceNow",
+      "category": "Tools",
+      "note": "CMDB & CSDM certified"
+    }
+  ],
+  "learning_items": [
+    {
+      "title": "DSA",
+      "started_label": "2024",
+      "current_topic": "Graphs and dynamic programming",
+      "resources": [
+        "CodeChef",
+        "HackerRank"
+      ],
+      "linked_projects": [
+        "Competitive programming practice"
+      ],
+      "progress_notes": "2200+ problems solved with a 365+ day streak."
+    },
+    {
+      "title": "AI / ML",
+      "started_label": "2024",
+      "current_topic": "Model evaluation and feature engineering",
+      "resources": [
+        "NPTEL Python for Data Science"
+      ],
+      "linked_projects": [
+        "Civic Lens"
+      ],
+      "progress_notes": "Applied NLP classification in Civic Lens."
+    },
+    {
+      "title": "Generative AI",
+      "started_label": "2025",
+      "current_topic": "Multi-agent orchestration and RAG",
+      "resources": [
+        "IISc Programming with Generative AI",
+        "SAP GenAI Developer"
+      ],
+      "linked_projects": [
+        "AI Travel Booking System",
+        "GenAI Campus ERP Assistant"
+      ],
+      "progress_notes": "Shipped two GenAI systems end to end."
+    },
+    {
+      "title": "Full-Stack Development",
+      "started_label": "2025",
+      "current_topic": "Auth, APIs and dashboards",
+      "resources": [
+        "Flask and FastAPI docs"
+      ],
+      "linked_projects": [
+        "Career Bridge"
+      ],
+      "progress_notes": "Building this portfolio with a full backend."
+    },
+    {
+      "title": "Data Science",
+      "started_label": "2024",
+      "current_topic": "Analytics and BI modelling",
+      "resources": [
+        "IIT Madras Power BI"
+      ],
+      "linked_projects": [
+        "Mobile Sales Dashboard"
+      ]
+    },
+    {
+      "title": "Cloud",
+      "started_label": "2025",
+      "current_topic": "Azure fundamentals and services",
+      "resources": [
+        "AZ-900"
+      ]
+    },
+    {
+      "title": "Enterprise Technologies",
+      "started_label": "2025",
+      "current_topic": "ABAP Cloud and ServiceNow data foundations",
+      "resources": [
+        "SAP",
+        "ServiceNow"
+      ]
+    }
+  ],
+  "journey_entries": [
+    {
+      "year_label": "2024",
+      "items": [
+        "Started deeper exploration of AI and Data Science",
+        "Began serious DSA practice"
+      ]
+    },
+    {
+      "year_label": "2025",
+      "items": [
+        "Built full-stack and analytics projects",
+        "Earned Azure, SAP, ServiceNow and NPTEL certifications",
+        "Crossed 2000+ solved problems"
+      ]
+    },
+    {
+      "year_label": "2026",
+      "items": [
+        "Student Council President",
+        "Microsoft college event as Literary Club Secretary",
+        "Leading the orientation process",
+        "Advanced GenAI and full-stack projects",
+        "Placement preparation"
+      ]
+    },
+    {
+      "year_label": "Next",
+      "items": [
+        "Deeper LLM systems engineering",
+        "Open-source contributions",
+        "Industry internship"
+      ],
+      "is_future": true
+    }
+  ],
+  "leadership_roles": [
+    {
+      "title": "Student Council President",
+      "organization": "Technocrats Institute of Technology",
+      "period": "2026 — Present",
+      "description": "Currently serving as Student Council President, taking responsibility for student coordination, leadership activities, communication and major college initiatives.",
+      "responsibilities": [
+        "Student coordination",
+        "Event planning",
+        "Team leadership",
+        "Club coordination",
+        "Communication",
+        "Orientation management"
+      ],
+      "impact": [
+        {
+          "label": "Clubs coordinated",
+          "value": "Multiple"
+        },
+        {
+          "label": "Role",
+          "value": "Current"
+        }
+      ]
+    },
+    {
+      "title": "Literary Club Secretary",
+      "organization": "Technocrats Institute of Technology",
+      "period": "2025 — 2026",
+      "description": "Coordinated club events, managed meetings and streamlined operations to ensure effective communication and successful execution of activities.",
+      "responsibilities": [
+        "Event organisation",
+        "Literary activities",
+        "Student engagement",
+        "Communication",
+        "Event execution"
+      ],
+      "impact": [
+        {
+          "label": "Events conducted",
+          "value": "Microsoft college event"
+        }
+      ]
+    }
+  ],
+  "initiatives": [
+    {
+      "title": "AI Travel Booking System",
+      "kind": "Project",
+      "problem": "Trip planning is fragmented across many platforms.",
+      "idea": "Let specialised AI agents collaborate the way a travel team would.",
+      "built": "A LangGraph multi-agent planner with live flight and search APIs.",
+      "impact": "A complete travel plan from one natural-language request.",
+      "link_url": "https://github.com/MansiTiwary/AI-Travel-Booking-System"
+    },
+    {
+      "title": "GenAI Campus ERP Assistant",
+      "kind": "Project",
+      "problem": "Students lose time navigating ERP dashboards.",
+      "idea": "Make the ERP answer questions instead of showing screens.",
+      "built": "A Gemini function-calling assistant with a RAG layer over campus policies.",
+      "impact": "Academic data and policies reachable in one conversation.",
+      "link_url": "https://github.com/MansiTiwary/genai-campus-erp-assistant"
+    },
+    {
+      "title": "Microsoft College Event",
+      "kind": "Event",
+      "problem": "Students had little exposure to industry-run technical sessions.",
+      "idea": "Bring a Microsoft-focused event onto campus through the Literary Club.",
+      "built": "Coordinated speakers, logistics, volunteers and promotion.",
+      "impact": "An industry-facing event delivered on campus."
+    },
+    {
+      "title": "Orientation Programme",
+      "kind": "Initiative",
+      "problem": "New students arrive without a clear introduction to college life.",
+      "idea": "Run orientation as a structured, club-supported programme.",
+      "built": "Planning, coordination, execution and feedback stages with volunteer teams.",
+      "impact": "A repeatable orientation process for incoming batches."
+    }
+  ],
+  "build_log": [
+    {
+      "period_label": "September 2026",
+      "items": [
+        "Rebuilt the portfolio as a live, database-driven profile",
+        "Added an admin dashboard for updating every metric and section",
+        "Connected GitHub activity through the official API"
+      ]
+    },
+    {
+      "period_label": "August 2026",
+      "items": [
+        "Added multi-agent travel planning to the AI Travel Booking System",
+        "Improved external API integration and error handling",
+        "Tested the end-to-end booking workflow"
+      ]
+    },
+    {
+      "period_label": "July 2026",
+      "items": [
+        "Built the Gemini function-calling layer for the Campus ERP Assistant",
+        "Added the ChromaDB RAG pipeline for policy documents"
+      ]
+    }
+  ],
+  "activities": [
+    {
+      "title": "Microsoft College Event",
+      "role": "Event Coordinator · Literary Club Secretary",
+      "description": "Conducted and coordinated a Microsoft-focused event at my college as the Secretary of the Literary Club.",
+      "date_label": "2026",
+      "responsibilities": [
+        "Planning and scheduling",
+        "Speaker and content coordination",
+        "Team management",
+        "Student communication"
+      ],
+      "outcomes": [
+        "Event delivered end to end",
+        "Strong student participation"
+      ],
+      "stages": []
+    },
+    {
+      "title": "Student Council Presidency",
+      "role": "President — Student Council",
+      "description": "Leading student coordination, leadership activities, communication and major college initiatives.",
+      "date_label": "2026 — Present",
+      "responsibilities": [
+        "Council meetings",
+        "Initiative planning",
+        "Team and club coordination",
+        "Student representation"
+      ],
+      "outcomes": [
+        "Ongoing college-wide initiatives"
+      ],
+      "stages": []
+    },
+    {
+      "title": "Leading the Orientation Process",
+      "role": "Orientation Lead",
+      "description": "Handling and coordinating the overall orientation process for incoming students.",
+      "date_label": "2026",
+      "responsibilities": [
+        "Planning",
+        "Coordination",
+        "Team management",
+        "Club coordination",
+        "Student communication",
+        "Event execution"
+      ],
+      "outcomes": [
+        "Structured orientation programme"
+      ],
+      "stages": [
+        {
+          "stage": "Planning",
+          "description": "Scope, schedule, teams and responsibilities defined."
+        },
+        {
+          "stage": "Coordination",
+          "description": "Clubs, volunteers and college departments aligned."
+        },
+        {
+          "stage": "Execution",
+          "description": "Sessions run, students guided, logistics handled."
+        },
+        {
+          "stage": "Feedback",
+          "description": "Feedback gathered and improvements recorded."
+        }
+      ]
+    }
+  ],
+  "metrics": [
+    {
+      "key": "hackerrank_problems",
+      "label": "HackerRank Problems Solved",
+      "value": 250,
+      "display_suffix": "+",
+      "source": "HackerRank",
+      "verified_at": "2026-09-21T08:12:52.706984+00:00"
+    },
+    {
+      "key": "codechef_problems",
+      "label": "CodeChef Problems Solved",
+      "value": 2200,
+      "display_suffix": "+",
+      "source": "CodeChef",
+      "verified_at": "2026-09-21T08:12:52.706984+00:00"
+    },
+    {
+      "key": "total_problems",
+      "label": "Total Problems Solved",
+      "value": 2450,
+      "display_suffix": "+",
+      "source": "HackerRank + CodeChef",
+      "verified_at": "2026-09-21T08:12:52.706984+00:00"
+    },
+    {
+      "key": "hackerrank_stars",
+      "label": "HackerRank Stars",
+      "value": 4,
+      "display_suffix": "★",
+      "source": "HackerRank",
+      "verified_at": "2026-09-21T08:12:52.706984+00:00"
+    },
+    {
+      "key": "github_repos",
+      "label": "GitHub Repositories",
+      "value": 16,
+      "source": "GitHub API",
+      "verified_at": "2026-10-08T05:20:31.349+00:00"
+    },
+    {
+      "key": "projects_built",
+      "label": "Projects Built",
+      "value": 5,
+      "source": "Portfolio",
+      "verified_at": "2026-09-21T08:12:52.706984+00:00"
+    },
+    {
+      "key": "certifications",
+      "label": "Certifications",
+      "value": 13,
+      "source": "Portfolio",
+      "verified_at": "2026-09-21T08:12:52.706984+00:00"
+    },
+    {
+      "key": "events_conducted",
+      "label": "Events Conducted",
+      "value": 2,
+      "source": "Leadership",
+      "verified_at": "2026-09-21T08:12:52.706984+00:00"
+    }
+  ],
+  "updates_feed": [
+    {
+      "message": "Rebuilt the portfolio as a live, continuously updated profile.",
+      "happened_at": "2026-09-21T08:12:52.706984+00:00"
+    },
+    {
+      "message": "Conducted a Microsoft event at college as Literary Club Secretary.",
+      "happened_at": "2026-09-21T08:12:52.706984+00:00"
+    },
+    {
+      "message": "Took over as Student Council President.",
+      "happened_at": "2026-09-21T08:12:52.706984+00:00"
+    },
+    {
+      "message": "Crossed 2200+ problems solved on CodeChef.",
+      "happened_at": "2026-09-21T08:12:52.706984+00:00"
+    }
+  ],
+  "metric_history": [
+    {
+      "metric_key": "hackerrank_problems",
+      "value": 250,
+      "recorded_on": "2026-09-21"
+    },
+    {
+      "metric_key": "codechef_problems",
+      "value": 2200,
+      "recorded_on": "2026-09-21"
+    },
+    {
+      "metric_key": "total_problems",
+      "value": 2450,
+      "recorded_on": "2026-09-21"
+    },
+    {
+      "metric_key": "hackerrank_stars",
+      "value": 4,
+      "recorded_on": "2026-09-21"
+    },
+    {
+      "metric_key": "codechef_rating",
+      "value": 0,
+      "recorded_on": "2026-09-21"
+    },
+    {
+      "metric_key": "github_repos",
+      "value": 0,
+      "recorded_on": "2026-09-21"
+    },
+    {
+      "metric_key": "github_contributions",
+      "value": 0,
+      "recorded_on": "2026-09-21"
+    },
+    {
+      "metric_key": "linkedin_followers",
+      "value": 0,
+      "recorded_on": "2026-09-21"
+    },
+    {
+      "metric_key": "projects_built",
+      "value": 5,
+      "recorded_on": "2026-09-21"
+    },
+    {
+      "metric_key": "certifications",
+      "value": 13,
+      "recorded_on": "2026-09-21"
+    },
+    {
+      "metric_key": "events_conducted",
+      "value": 2,
+      "recorded_on": "2026-09-21"
+    },
+    {
+      "metric_key": "github_repos",
+      "value": 16,
+      "recorded_on": "2026-10-08"
+    }
+  ],
+  "github": {
+    "profile_url": "https://github.com/MansiTiwary",
+    "public_repos": 16,
+    "followers": 4,
+    "stars": 3,
+    "languages": {
+      "Java": 2,
+      "Python": 5,
+      "TypeScript": 1
+    },
+    "repos": [
+      {
+        "name": "MansiTiwary",
+        "html_url": "https://github.com/MansiTiwary/MansiTiwary"
+      },
+      {
+        "name": "genai-campus-erp-assistant",
+        "html_url": "https://github.com/MansiTiwary/genai-campus-erp-assistant"
+      },
+      {
+        "name": "AI-Travel-Booking-System",
+        "html_url": "https://github.com/MansiTiwary/AI-Travel-Booking-System"
+      },
+      {
+        "name": "failproofai",
+        "html_url": "https://github.com/MansiTiwary/failproofai"
+      },
+      {
+        "name": "voyageai-travel-planner",
+        "html_url": "https://github.com/MansiTiwary/voyageai-travel-planner"
+      },
+      {
+        "name": "PowerBI-Mobile-Sales-Dashboard",
+        "html_url": "https://github.com/MansiTiwary/PowerBI-Mobile-Sales-Dashboard"
+      },
+      {
+        "name": "hand-gesture-puzzle",
+        "html_url": "https://github.com/MansiTiwary/hand-gesture-puzzle"
+      },
+      {
+        "name": "HOPITAL-MANAGEMENT",
+        "html_url": "https://github.com/MansiTiwary/HOPITAL-MANAGEMENT"
+      }
+    ],
+    "synced_at": "2026-10-08T05:20:30.574+00:00"
+  }
+}

@@ -1,0 +1,58 @@
+[
+  {
+    "title": "Modern Python",
+    "description": "Strengthening my Python programming expertise and exploring modern development practices to build efficient, intelligent, and scalable solutions.",
+    "topics": [
+      "Advanced Python",
+      "Object-Oriented Python",
+      "Modules & Packages",
+      "Exception Handling",
+      "Modern Python Features",
+      "Clean Code Practices"
+    ],
+    "company": "KPIT",
+    "role": "AI/ML Engineer"
+  },
+  {
+    "title": "SAP ABAP Development",
+    "description": "Developing practical expertise in SAP GUI and classical ABAP development while understanding enterprise applications and business processes.",
+    "topics": [
+      "SAP GUI & SAP Logon",
+      "ABAP Data Dictionary",
+      "Modularization",
+      "Object-Oriented ABAP",
+      "ALV Reports",
+      "Enterprise Business Processes"
+    ],
+    "company": "HCLTech",
+    "role": "SAP Consultant"
+  },
+  {
+    "title": "Data Science",
+    "description": "Exploring how data can be transformed into meaningful insights through analytical thinking, statistical techniques, and visualization.",
+    "topics": [
+      "Exploratory Data Analysis",
+      "Statistics & Probability",
+      "Data Cleaning",
+      "NumPy & Pandas",
+      "Data Visualization",
+      "Feature Engineering"
+    ],
+    "company": "",
+    "role": ""
+  },
+  {
+    "title": "Machine Learning",
+    "description": "Deepening my understanding of intelligent algorithms and developing practical skills in building, evaluating, and improving predictive models.",
+    "topics": [
+      "Supervised Learning",
+      "Unsupervised Learning",
+      "Regression & Classification",
+      "Model Evaluation",
+      "Hyperparameter Tuning",
+      "Scikit-learn"
+    ],
+    "company": "",
+    "role": ""
+  }
+]

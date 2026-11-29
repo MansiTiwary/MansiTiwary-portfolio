@@ -399,3 +399,19 @@ Clone the repository:
 
 ```bash
 git clone https://github.com/MansiTiwary/mansitiwary-portfolio.git
+
+## Contact form deployment
+
+In Vercel, open the project settings and add these public build variables under **Environment Variables** for Production and each Preview environment that needs email delivery.
+
+| Variable | Value |
+| --- | --- |
+| VITE_EMAILJS_SERVICE_ID | service_1ga5tug |
+| VITE_EMAILJS_TEMPLATE_ID | template_rbrzow2 |
+| VITE_EMAILJS_PUBLIC_KEY | Your EmailJS browser public key |
+| VITE_RECAPTCHA_SITE_KEY | Optional public reCAPTCHA v2 checkbox site key |
+
+Redeploy after saving the variables. Vite reads them at build time. For local development, use the same variables in `.env.local` and restart the development server. Run `pnpm build` for the production bundle.
+
+See [contact delivery setup](CONTACT-SETUP.md) for recipient routing, the linked acknowledgment template, allowed origins and the manual inbox test.
+
