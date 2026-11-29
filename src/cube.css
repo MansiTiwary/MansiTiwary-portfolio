@@ -1,0 +1,3 @@
+button.portfolio-cube{display:block;position:relative;isolation:isolate;width:min(100%,760px);height:clamp(240px,28vw,340px);margin:0 auto 1rem;border:0;padding:0;overflow:hidden;background:radial-gradient(ellipse at 46% 52%,#102746 0%,#0b132c 31%,#070c18 63%,#050910);border-radius:1.5rem;cursor:pointer;touch-action:pan-y}
+.portfolio-cube canvas,.portfolio-cube img{position:absolute;inset:0;width:100%;height:100%;display:block}.portfolio-cube img{object-fit:contain}.portfolio-cube canvas{opacity:0;background:inherit}.portfolio-cube:focus-visible{outline:2px solid #86edf7;outline-offset:3px}
+.portfolio-cube[data-ready=true] img{visibility:hidden}.portfolio-cube[data-ready=true] canvas{opacity:1;background:transparent;filter:drop-shadow(0 0 6px #4fbcff70)}
