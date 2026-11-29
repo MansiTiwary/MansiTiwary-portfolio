@@ -5,13 +5,11 @@
 ### Where Technology Meets Creativity
 <div align="center">
 
-  <img src="./portfolio-preview.png" 
-       alt="Mansi Tiwary - Cinematic Portfolio Preview" 
-       width="100%" />
+<img src="https://raw.githubusercontent.com/MansiTiwary/MansiTiwary-portfolio/main/portfolio.png" alt="Portfolio Preview" width="100%">
 
-  <br><br>
+<br><br>
 
-  <i>🌌 Beyond a Portfolio. An Immersive Digital Experience.</i>
+<i>🌌 Beyond a Portfolio. An Immersive Digital Experience.</i>
 
 </div>
 
