@@ -5,7 +5,17 @@
 ### Where Technology Meets Creativity
 <div align="center">
 
+<a href="https://mansitiwary.github.io/MansiTiwary-portfolio/">
 <img src="https://raw.githubusercontent.com/MansiTiwary/MansiTiwary-portfolio/main/portfolio.png" alt="Portfolio Preview" width="100%">
+</a>
+
+<br>
+
+<a href="https://mansitiwary.github.io/MansiTiwary-portfolio/">
+  <img src="https://img.shields.io/badge/LIVE_PORTFOLIO-EXPLORE_NOW-00D9FF?style=for-the-badge&logo=githubpages&logoColor=white" alt="Visit Live Portfolio">
+</a>
+
+<p><a href="https://mansitiwary.github.io/MansiTiwary-portfolio/">🚀 Visit My Live Portfolio</a></p>
 
 <br><br>
 
@@ -414,5 +424,4 @@ In GitHub Settings → Pages, choose **GitHub Actions**. In Settings → Secrets
 Push to main or manually run **Deploy portfolio to GitHub Pages** after changing these values. The workflow publishes dist at https://mansitiwary.github.io/MansiTiwary-portfolio/. Allow https://mansitiwary.github.io in EmailJS origin settings. Vite reads them at build time. For local development, use the same variables in `.env.local` and restart the development server. Run `pnpm build` for the production bundle.
 
 See [contact delivery setup](CONTACT-SETUP.md) for recipient routing, the linked acknowledgment template, allowed origins and the manual inbox test.
-
 
