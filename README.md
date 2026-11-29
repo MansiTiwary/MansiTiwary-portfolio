@@ -14,10 +14,11 @@
 <a href="https://mansitiwary.github.io/MansiTiwary-portfolio/">
   <img src="https://img.shields.io/badge/LIVE_PORTFOLIO-EXPLORE_NOW-00D9FF?style=for-the-badge&logo=githubpages&logoColor=white" alt="Visit Live Portfolio">
 </a>
+
 <br>
 <p><a href="https://mansitiwary.github.io/MansiTiwary-portfolio/">🚀 Visit My Live Portfolio</a></p>
 
-<br><br>
+<br>
 
 <i>🌌 Beyond a Portfolio. An Immersive Digital Experience.</i>
 
