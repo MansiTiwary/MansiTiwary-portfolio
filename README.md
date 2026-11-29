@@ -3,6 +3,17 @@
 # 🌌 MANSI TIWARY | THE PORTFOLIO UNIVERSE
 
 ### Where Technology Meets Creativity
+<div align="center">
+
+  <img src="./portfolio-preview.png" 
+       alt="Mansi Tiwary - Cinematic Portfolio Preview" 
+       width="100%" />
+
+  <br><br>
+
+  <i>🌌 Beyond a Portfolio. An Immersive Digital Experience.</i>
+
+</div>
 
 **AI & Data Science | Java Developer | SAP ABAP Backend Developer**
 
